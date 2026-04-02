@@ -1,0 +1,71 @@
+{
+  "Version": "24.04",
+  "OEM": {
+    "Vendor": "LENOVO",
+    "Product": "11XES01W00",
+    "Family": "ThinkCentre M70t Gen 3"
+  },
+  "BIOS": {
+    "Vendor": "LENOVO",
+    "Version": "M41KT4FA"
+  },
+  "Arch": "amd64",
+  "HwCap": "x86-64-v3",
+  "GPU": [
+    {
+      "Vendor": "8086",
+      "Model": "4680"
+    }
+  ],
+  "RAM": 16,
+  "Partitions": [
+    297,
+    0.1
+  ],
+  "Screens": [
+    {
+      "Size": "476mmx268mm",
+      "Resolution": "1920x1080",
+      "Frequency": "60.00"
+    }
+  ],
+  "Autologin": false,
+  "LivePatch": false,
+  "Session": {
+    "DE": "ubuntu:GNOME",
+    "Name": "ubuntu",
+    "Type": "x11"
+  },
+  "Language": "en_US",
+  "Timezone": "Asia/Kolkata",
+  "Install": {
+    "Type": "Flutter",
+    "OEM": false,
+    "Media": "Ubuntu 24.04 LTS",
+    "Stages": {
+      "1": "loading",
+      "2": "locale",
+      "5": "accessibility",
+      "13": "keyboard",
+      "16": "network",
+      "19": "refresh",
+      "22": "tryOrInstall",
+      "26": "autoinstall",
+      "36": "sourceSelection",
+      "41": "codecsAndDrivers",
+      "79": "storage",
+      "608": "codecsAndDrivers",
+      "611": "storage",
+      "676": "identity",
+      "779": "timezone",
+      "785": "confirm",
+      "788": "install",
+      "1217": "done"
+    },
+    "Language": "en",
+    "Minimal": true,
+    "RestrictedAddons": true,
+    "PartitionMethod": "manual",
+    "UseActiveDirectory": false
+  }
+}
