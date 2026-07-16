@@ -1,0 +1,118 @@
+Flask (Python) + GitHub + Jenkins + Docker + Docker Swarm
+
+
+mkdir flask-cicd
+cd flask-cicd
+
+nano app.py
+
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Flask CI/CD Pipeline Successful!"
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
+
+Ctrl + O
+Enter
+Ctrl + X
+
+nano requirements.txt
+
+Flask==2.3.3
+
+Ctrl + O
+Enter
+Ctrl + X
+
+pip install -r requirements.txt
+
+python app.py
+
+nano Dockerfile
+
+FROM python:3.11
+
+WORKDIR /app
+
+COPY . .
+
+RUN pip install -r requirements.txt
+
+CMD ["python","app.py"]
+
+Ctrl + O
+Enter
+Ctrl + X
+
+docker build -t flask-cicd .
+
+docker run -p 5000:5000 flask-cicd
+
+git init
+
+git add .
+
+git commit -m "Initial Commit"
+
+git branch -M main
+
+git remote add origin https://github.com/YOUR_USERNAME/flask-cicd.git
+
+git push -u origin main
+
+nano Jenkinsfile
+
+pipeline {
+
+agent any
+
+stages {
+
+stage('Clone') {
+steps {
+git 'https://github.com/YOUR_USERNAME/flask-cicd.git'
+}
+}
+
+stage('Install') {
+steps {
+sh 'pip install -r requirements.txt'
+}
+}
+
+stage('Docker Build') {
+steps {
+sh 'docker build -t flask-cicd .'
+}
+}
+
+stage('Docker Run') {
+steps {
+sh 'docker run -d --name flaskapp -p 5000:5000 flask-cicd || true'
+}
+}
+
+stage('Docker Swarm Deploy') {
+steps {
+sh 'docker service create --name flask-service -p 5000:5000 flask-cicd || true'
+}
+}
+
+}
+
+}
+
+Ctrl + O
+Enter
+Ctrl + X
+
+docker swarm init
+
+docker service create --name flask-service -p 5000:5000 flask-cicd
+
+docker service ls

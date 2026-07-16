@@ -1,0 +1,11 @@
+Java File
+
+FROM eclipse-temurin:17-jdk-jammy
+
+WORKDIR /java-app
+
+COPY Hello.java .
+
+RUN javac Hello.java
+
+CMD ["java", "Hello"]

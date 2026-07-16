@@ -1,0 +1,17 @@
+WITH JENKINS WITH CRON
+
+pipeline {
+
+    agent any
+
+    triggers {
+        cron('H/5 * * * *')
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/react-cicd.git'
+            }
+        }

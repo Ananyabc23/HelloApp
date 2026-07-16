@@ -1,0 +1,106 @@
+React + GitHub + Jenkins + Docker + Docker Swarm
+
+
+npx create-react-app react-cicd
+
+cd react-cicd
+
+npm install
+
+npm start
+
+npm run build
+
+nano Dockerfile
+
+FROM node:20
+
+WORKDIR /app
+
+COPY . .
+
+RUN npm install
+
+RUN npm run build
+
+EXPOSE 3000
+
+CMD ["npm","start"]
+
+Ctrl + O
+Enter
+Ctrl + X
+
+docker build -t react-cicd .
+
+docker run -p 3000:3000 react-cicd
+
+git init
+
+git add .
+
+git commit -m "Initial Commit"
+
+git branch -M main
+
+git remote add origin https://github.com/YOUR_USERNAME/react-cicd.git
+
+git push -u origin main
+
+nano Jenkinsfile
+
+pipeline {
+
+agent any
+
+stages {
+
+stage('Clone') {
+steps {
+git 'https://github.com/YOUR_USERNAME/react-cicd.git'
+}
+}
+
+stage('Install') {
+steps {
+sh 'npm install'
+}
+}
+
+stage('Build') {
+steps {
+sh 'npm run build'
+}
+}
+
+stage('Docker Build') {
+steps {
+sh 'docker build -t react-cicd .'
+}
+}
+
+stage('Docker Run') {
+steps {
+sh 'docker run -d --name reactapp -p 3000:3000 react-cicd || true'
+}
+}
+
+stage('Docker Swarm Deploy') {
+steps {
+sh 'docker service create --name react-service -p 3000:3000 react-cicd || true'
+}
+}
+
+}
+
+}
+
+Ctrl + O
+Enter
+Ctrl + X
+
+docker swarm init
+
+docker service create --name react-service -p 3000:3000 react-cicd
+
+docker service ls

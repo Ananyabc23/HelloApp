@@ -1,0 +1,8 @@
+DOCKERHUB
+
+docker-compose.yml
+
+services:
+  java-app:
+    build: ./java-app
+    container_name: java-container

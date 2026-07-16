@@ -1,0 +1,29 @@
+
+commands
+
+
+mkdir java-cicd
+cd java-cicd
+mkdir -p src/main/java/com/example
+nano src/main/java/com/example/App.java
+nano pom.xml
+mvn clean package
+java -jar target/java-cicd-1.0.jar
+nano Dockerfile
+docker build -t java-cicd .
+docker run java-cicd
+git init
+git add .
+git commit -m "Initial Commit"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/java-cicd.git
+git push -u origin main
+nano Jenkinsfile
+nano deployment.yaml
+kubectl apply -f deployment.yaml
+kubectl get deployments
+kubectl get pods
+
+vagrant ssh worker1-vm
+sudo systemctl enable docker
+sudo systemctl start docker

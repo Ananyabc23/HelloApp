@@ -1,0 +1,9 @@
+Python file
+
+FROM python:3.10-slim
+
+WORKDIR /python-app
+
+COPY app.py .
+
+CMD ["python3", "app.py"]

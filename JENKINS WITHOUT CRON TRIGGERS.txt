@@ -1,0 +1,31 @@
+JENKINS WITHOUT CRON TRIGGERS
+
+pipeline {
+
+    agent any
+
+    triggers {
+        cron('H/5 * * * *')
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/sahukarbhoomi-coder/react-cicd.git'
+            }pipeline {
+
+    agent any
+
+    triggers {
+        cron('H/5 * * * *')
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/sahukarbhoomi-coder/react-cicd.git'
+            }
+        }
+        }
